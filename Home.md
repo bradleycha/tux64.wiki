@@ -1,1 +1,1 @@
-Welcome to the tux64 wiki!
+Please visit the "Installation Guide" page for instructions on installing Tux64.
