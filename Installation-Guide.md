@@ -6,7 +6,19 @@ This is a long and tedious process, involving bootstrapping multiple compiler to
 
 ## Chapter 0 - Prerequisites
 
-TODO
+We will be building most of our software using GNU Autotools, GNU Make, and other free software.  If building on Windows, it's recommended to use Windows Subsystem for Linux and perform compilation within there.  If on Linux or some flavor of BSD, you likely already have all the necessary tools to build Tux64.  If not, you may have to download your distribution's "developer" toolchain.
+
+For example, on Debian, Ubuntu, Mint, etc., you would type the following:
+
+```
+apt-get install build-essential
+```
+
+Or if you're on Arch Linux or any of its derivatives, you would type the following:
+
+```
+pacman -S base-devel
+```
 
 ## Chapter 1 - Setup
 
