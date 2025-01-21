@@ -1,1 +1,1 @@
-Please visit the "Installation Guide" page for instructions on installing Tux64.
+For building an installation instructions, please visit the "Installation Guide" page.
