@@ -20,6 +20,8 @@ Or if you're on Arch Linux or any of its derivatives, you would type the followi
 pacman -S base-devel
 ```
 
+Additionally, if you would like to run your Tux64 build, you will need a way to run Nintendo 64 ROMs.  You could either choose to use an emulator, or run it on real hardware.  For real hardware, you will need a flashcart which can run ROMs from a file, such as an EverDrive64 or SummerCart64.  For an emulator, you will need a modern LLE emulator.  This excludes emulators such as Project64 and Mupen64(Plus), as these are designed to run commercial games with high performance, at the cost of emulation accuracy.  I recommend either [Ares](https://ares-emu.net/) or [dgb-n64](https://github.com/Dillonb/n64).
+
 ## Chapter 1 - Setup
 
 ## Chapter 2 - Obtaining the Sources
