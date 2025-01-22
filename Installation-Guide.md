@@ -112,5 +112,11 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | Package | Version | Notes |
 |---------|---------|-------|
 | [binutils](https://www.gnu.org/software/binutils/) | 2.43.90 | |
+| [gcc](https://www.gcc.gnu.org/) | 14.2.0 | |
+| [newlib](https://www.sourceware.org/newlib/) | 4.5.0 | Signatures aren't available for this package.  Download over HTTPS, as the FTP download is insecure. |
+| [musl](https://www.musl.libc.org/) | 14.2.0 | |
+| [linux](https://www.kernel.org/) | 5.10.233 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`).|
+| [libdragon](https://www.libdragon.dev/) | trunk-e037067 | Use `git` to clone the specified commit from the 'trunk' branch. |
+| [tux64](https://www.github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch. |
 
 ## Chapter 3 - Bootstrapping the Toolchains
