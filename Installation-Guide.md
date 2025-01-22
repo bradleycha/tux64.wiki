@@ -119,7 +119,7 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | Package | Version | Notes |
 |---------|---------|-------|
 | [binutils](https://www.gnu.org/software/binutils/) | 2.43.1 | |
-| [gcc](https://www.gcc.gnu.org/) | 14.2.0 | |
+| [gcc](https://gcc.gnu.org/) | 14.2.0 | |
 | [newlib](https://www.sourceware.org/newlib/) | 4.5.0 | Signatures aren't available for this package.  Download over HTTPS, as the FTP download is insecure. |
 | [musl](https://www.musl.libc.org/) | 14.2.0 | |
 | [linux](https://www.kernel.org/) | 5.10.233 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`).|
