@@ -27,7 +27,7 @@ Additionally, if you would like to run your Tux64 build, you will need a way to 
 We will create a directory which will store all files relating to Tux64.  This will allow us to isolate our build from the rest of the system so we can simply delete the entire directory once we finish our installation.  The recommended directory structure, which will be assumed for the rest of the installation guide, is as follows:
 
 ```
-(Tux64 Installation Root)/
+(Tux64 Build Root)/
    sources/
    builds/
    scripts/
@@ -125,4 +125,26 @@ In order to build code for the Nintendo 64, we need to create a toolchain which 
 
 ### Chapter 3.1 - Installing the build scripts
 
-TODO
+A couple of helper scripts are provided to make build commands less redundant.  To do this, execute the following command:
+
+```
+cp [TUX64 BUILD ROOT]/sources/tux64/*.sh [TUX64 BUILD ROOT]/scripts/
+```
+
+This will copy the helper scripts to a more convenient location, and also allow us to configure them for our system.  Speaking of which, the `buildconf.sh` script is used to set various global configuration options for the entire Tux64 build.  The following environment variables are provided:
+
+| Name | Description | Default Value |
+|------|-------------|---------------|
+| TUX64_BUILD_ROOT | The absolute path to [TUX64 BUILD ROOT]. | |
+| TUX64_MAKEOPTS | The number of parallel make jobs to run. | ${nproc} |
+| TUX64_TARGET_HOST | The target system for the host. | |
+| TUX64_TARGET_N64_BOOTLOADER | The target system for the Nintendo 64's bootloader. | mips64-elf |
+| TUX64_TARGET_N64_LINUX | The target system for the Tux64 installation. | mips64-linux-musl |
+| TUX64_CFLAGS_HOST | The compiler flags to build host C software with. | -march=native -O2 |
+| TUX64_CXXFLAGS_HOST | The compiler flags to build host C++ software with. | ${TUX64_CFLAGS_HOST} |
+| TUX64_CFLAGS_N64_COMMON | The general compiler flags to build Nintendo 64 C software with. | -march=vr4300 -mfix4300 -Oz -fno-stack-protector -fomit-frame-pointer |
+| TUX64_CXXFLAGS_N64_COMMON | The general compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_N64_BOOTLOADER | Bootloader-specific compiler flags to build Nintendo 64 C software with. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_BOOTLOADER | Bootloader-specific compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_N64_LINUX | Linux-specific compiler flags to build Nintendo 64 C software with. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_LINUX | Linux-specific compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CXXFLAGS_N64_COMMON} |
