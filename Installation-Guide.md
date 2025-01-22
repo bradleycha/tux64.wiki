@@ -253,4 +253,6 @@ make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
 
-We now have a fully bootstrapped host toolchain.
+Note that we had to use some shell slop to export the toolchain environment variables only for the `configure` script.  This is because stale toolchain environment variables and wreak havoc on the rest of the build.
+
+If successful so far, you now have a fully bootstrapped host toolchain!
