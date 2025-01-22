@@ -120,3 +120,9 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | [tux64](https://www.github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch. |
 
 ## Chapter 3 - Bootstrapping the Toolchains
+
+In order to build code for the Nintendo 64, we need to create a toolchain which can build such code.  In fact, we need multiple toolchains, as we are building both binaries to run under Linux and flat code to run without an operating system.  We also want to use the 3-stage bootstrapping process to get a self-compiled compiler to ensure consistent code generation.
+
+### Chapter 3.1 - Installing the build scripts
+
+TODO
