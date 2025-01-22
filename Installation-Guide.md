@@ -188,7 +188,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
 ../../sources/binutils-*/configure \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
-   CFLAGS="${TUX64_CFLAGS_HOST}"
+   CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}"
 ```
 
@@ -239,14 +239,14 @@ Once `gcc` finally finishes building and installing, we will have a bootstrapped
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 
-(\
+( \
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
    && \
    ../../sources/binutils-*/configure \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
-   --enable-lto\
+   --enable-lto \
 )
 
 make -j${TUX64_MAKEOPTS}
