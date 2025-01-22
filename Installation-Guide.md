@@ -174,3 +174,83 @@ After reviewing and setting the required environment variables, these can be exp
 If the shell this command was run in is ever closed, this script will need to be re-run to export the environment variables again.
 
 From this point forward, [TUX64 BUILD ROOT] will be referenced as `${TUX64_BUILD_ROOT}`.
+
+### Chapter 3.2 - Bootstrapping the host toolchain
+
+Before we can build a cross toolchain, we need to build a host toolchain.  This is so we can build a cross toolchain that was compiled by itself, which gives more consistent behavior, and have no worry about the quality of our system's toolchain.
+
+First, we need to build `binutils`, which can be done with the following:
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
+
+../../sources/binutils-*/configure \
+   --prefix=${TUX64_BUILD_ROOT}/tools \
+   --program-prefix=${TUX64_TARGET_HOST}- \
+   CFLAGS="${TUX64_CFLAGS_HOST}"
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST}"
+```
+
+This will create our build directory and configure `binutils`.
+
+Next, we need to build `binutils` with the following:
+
+```
+make -j${TUX64_MAKEOPTS}
+```
+
+This will compile `binutils`, but not install it to our tools directory.  We can do that with the following:
+
+```
+make install-strip -j${TUX64_MAKEOPTS}
+```
+
+This will strip the binaries and then install them.  We strip the binaries because there is almost no use for program symbols and unused sections for end-users, and they end up wasting disk space.
+
+We now have our stage-1 `binutils` installed.  Next we configure and build `gcc`.  This process takes 3 stages:
+
+* (stage1) Compile `gcc` with the system's toolchain
+* (stage2) Compile `gcc` with the stage1 build
+* (stage3) Compile `gcc` with the stage2 build, and compare stage2 and stage3 to make sure they're the same
+
+This achieves a toolchain which was effectively compiled by itself.  The downside is it takes much longer to build, likely hours.  Since it takes so long, let's not waste time and get to building!
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
+
+../../sources/gcc-*/configure \
+   --prefix=${TUX64_BUILD_ROOT}/tools \
+   --program-prefix=${TUX64_TARGET_HOST}- \
+   CFLAGS="${TUX64_CFLAGS_HOST}" \
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   --enable-lto \
+   --enable-bootstrap \
+   --enable-languages=c,c++
+
+make all -j${TUX64_MAKEOPTS}
+make install-strip -j${TUX64_MAKEOPTS}
+```
+
+Once `gcc` finally finishes building and installing, we will have a bootstrapped host toolchain.  Lastly, we need to recompile `binutils` using our fresh host toolchain:
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
+
+(\
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
+   && \
+   ../../sources/binutils-*/configure \
+   --prefix=${TUX64_BUILD_ROOT}/tools \
+   --program-prefix=${TUX64_TARGET_HOST}- \
+   CFLAGS="${TUX64_CFLAGS_HOST}" \
+   --enable-lto\
+)
+
+make -j${TUX64_MAKEOPTS}
+make install-strip -j${TUX64_MAKEOPTS}
+```
+
+We now have a fully bootstrapped host toolchain.
