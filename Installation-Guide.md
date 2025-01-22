@@ -27,13 +27,20 @@ Additionally, if you would like to run your Tux64 build, you will need a way to 
 We will create a directory which will store all files relating to Tux64.  This will allow us to isolate our build from the rest of the system so we can simply delete the entire directory once we finish our installation.  The recommended directory structure, which will be assumed for the rest of the installation guide, is as follows:
 
 ```
-(Tux64 Build Root)/
+(TUX64 BUILD ROOT)/
    sources/
    builds/
    scripts/
    tools/
    initramfs/
    rootfs/
+```
+
+This can be done with the following command:
+
+```
+cd [TUX64 BUILD ROOT]
+mkdir sources builds scripts tools initramfs rootfs
 ```
 
 A description of each directory is provided here:
