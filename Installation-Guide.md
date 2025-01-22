@@ -135,7 +135,7 @@ In order to build code for the Nintendo 64, we need to create a toolchain which 
 A couple of helper scripts are provided to make build commands less redundant.  To do this, execute the following command:
 
 ```
-cp [TUX64 BUILD ROOT]/sources/tux64/*.sh [TUX64 BUILD ROOT]/scripts/
+cp [TUX64 BUILD ROOT]/sources/tux64-*/*.sh [TUX64 BUILD ROOT]/scripts/
 ```
 
 This will copy the helper scripts to a more convenient location, and also allow us to configure them for our system.  Speaking of which, the `buildconf.sh` script is used to set various global configuration options for the entire Tux64 build.  The following environment variables are provided:
