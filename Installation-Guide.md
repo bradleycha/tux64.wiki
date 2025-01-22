@@ -49,4 +49,68 @@ A description of each directory is provided here:
 
 ## Chapter 2 - Obtaining the Sources
 
+Before we can start building the required packages, we need to download their sources (short for source-code tarballs, or just source-code).  Many of the packages also offer signatures.  **It is highly recommended to verify signatures when possible, otherwise you may run malware on your computer.**  Even though we are building software to run on the Nintendo 64, we are still executing builds _scripts_, which execute code on our host machine.  If we don't verify signatures, this can leave us open to hackers providing malicious sources bundled with malware in the build scripts.
+
+### Chapter 2.1 - Verifying Authenticity of Sources
+
+To verify signatures for a downloaded package, you will need GNU Privacy Guard, otherwise known as GPG.  Once you have GPG, you will need three components:  The package sources, the signature for the package sources, and the signer's public key.
+
+The signature for the package sources are often bundled right next to the sources themselves, but sometimes it may be a little tricky to find.  Some software doesn't provide digital signatures at all, instead relying on HTTPS or other forms on protected transmission to provide data integrity.
+
+The signer's public key can be a little more tricky to locate.  Often, either the project's website will offer their public key, or the individual signer for the release will have a personal site which offers their public key.  These can be tricky to find, but it's worth protecting yourself against hackers when possible.  You can also attempt to search for public keys from a key server with the following:
+
+```
+gpg --locate-keys [QUERY]
+```
+
+For example, to find public keys for Linux maintainers, you would type the following:
+
+```
+gpg --locate-keys @kernel.org
+```
+
+This will give output similar to the following:
+
+```
+pub   rsa4096 2011-09-23 [SC]
+      647F28654894E3BD457199BE38DBBDC86092693E
+uid           [ unknown] Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+uid           [ unknown] Greg Kroah-Hartman <gregkh@kernel.org>
+uid           [ unknown] Greg Kroah-Hartman (Linux kernel stable release signing key) <greg@kroah.com>
+sub   rsa4096 2011-09-23 [E]
+
+pub   rsa2048 2011-09-20 [SC]
+      ABAF11C65A2970B130ABE3C479BE3E4300411886
+uid           [ unknown] Linus Torvalds <torvalds@kernel.org>
+sub   rsa2048 2011-09-20 [E]
+```
+
+To import a signer's public key from a file, type the following:
+
+```
+gpg --import [FILE]
+```
+
+To import a signer's public key from a key server, type the following:
+
+```
+gpg --recv-keys [FINGERPRINT]
+```
+
+Using the above example again, if we wanted to import Greg Kroah-Hartman's public key, we would type the following:
+
+```
+gpg --recv-keys 647F28654894E3BD457199BE38DBBDC86092693E
+```
+
+### Chapter 2.2 - Required Packages
+
+Provided is a table of all the required sources, and their recommended version.  While it is likely possible to use packages with different versions or external patches, we don't guarantee compatibility with the rest of the packages, and will likely require extra work to make it work.
+
+Every package listed should be stored uncompressed inside of `sources/`, with the format `[NAME]-[VERSION]`.
+
+| Package | Version | Notes |
+|---------|---------|-------|
+| [binutils](https://www.gnu.org/software/binutils/) | 2.43.90 | |
+
 ## Chapter 3 - Bootstrapping the Toolchains
