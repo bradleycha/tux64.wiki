@@ -197,7 +197,9 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
-   CXXFLAGS="${TUX64_CXXFLAGS_HOST}"
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+   LDFLAGS="${TUX64_LDFLAGS_HOST}"
 ```
 
 This will create our build directory and configure `binutils`.
@@ -233,6 +235,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+   LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --enable-lto \
    --enable-bootstrap \
    --enable-languages=c,c++
@@ -254,6 +258,9 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+   LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --enable-lto \
 )
 
