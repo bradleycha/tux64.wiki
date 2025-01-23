@@ -146,14 +146,23 @@ This will copy the helper scripts to a more convenient location, and also allow 
 | TUX64_TARGET_HOST | The target system for the host. | |
 | TUX64_TARGET_N64_BOOTLOADER | The target system for the Nintendo 64's bootloader. | mips64-elf |
 | TUX64_TARGET_N64_LINUX | The target system for the Tux64 installation. | mips64-linux-musl |
-| TUX64_CFLAGS_HOST | The compiler flags to build host C software with. | -march=native -O2 |
-| TUX64_CXXFLAGS_HOST | The compiler flags to build host C++ software with. | ${TUX64_CFLAGS_HOST} |
-| TUX64_CFLAGS_N64_COMMON | The general compiler flags to build Nintendo 64 C software with. | -march=vr4300 -mfix4300 -Oz -fno-stack-protector -fomit-frame-pointer |
-| TUX64_CXXFLAGS_N64_COMMON | The general compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CFLAGS_N64_COMMON} |
-| TUX64_CFLAGS_N64_BOOTLOADER | Bootloader-specific compiler flags to build Nintendo 64 C software with. | ${TUX64_CFLAGS_N64_COMMON} |
-| TUX64_CXXFLAGS_N64_BOOTLOADER | Bootloader-specific compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CXXFLAGS_N64_COMMON} |
-| TUX64_CFLAGS_N64_LINUX | Linux-specific compiler flags to build Nintendo 64 C software with. | ${TUX64_CFLAGS_N64_COMMON} |
-| TUX64_CXXFLAGS_N64_LINUX | Linux-specific compiler flags to build Nintendo 64 C++ software with. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_HOST | Flags to pass to the host's C compiler. | -march=native -O2 |
+| TUX64_CXXFLAGS_HOST | Flags to pass to the host's C++ compiler. | ${TUX64_CFLAGS_HOST} |
+| TUX64_ASFLAGS_HOST | Flags to pass to the host's assembler. | |
+| TUX64_LDFLAGS_HOST | Flags to pass to the host's linker. | |
+| TUX64_CFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C compilers. | -march=vr4300 -mfix4300 -Oz -fno-stack-protector -fomit-frame-pointer -ffunction-sections -fdata-sections |
+| TUX64_CXXFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C++ compilers. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_ASFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's assemblers. | -march=vr4300 -mtune=vr4300 |
+| TUX64_LDFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's linkers. | -Wl,--gc-sections |
+| TUX64_CFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_ASFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
+| TUX64_LDFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader linker. | ${TUX64_LDFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_ASFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
+| TUX64_LDFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux linker. | ${TUX64_LDFLAGS_N64_COMMON} |
+
 
 A couple of these warrant additional explanation.
 
