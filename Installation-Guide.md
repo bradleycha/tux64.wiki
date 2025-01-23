@@ -120,7 +120,6 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 |---------|---------|-------|
 | [binutils](https://www.gnu.org/software/binutils/) | 2.43.1 | |
 | [gcc](https://gcc.gnu.org/) | 14.2.0 | |
-| [newlib](https://sourceware.org/newlib/) | 4.5.0 | Signatures aren't available for this package.  Download over HTTPS, as the FTP download is insecure. |
 | [musl](https://musl.libc.org/) | 1.2.5 | |
 | [linux](https://kernel.org/) | 5.10.233 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`).|
 | [libdragon](https://libdragon.dev/) | trunk-e037067 | Use `git` to clone the specified commit from the 'trunk' branch. |
@@ -256,3 +255,7 @@ make install-strip -j${TUX64_MAKEOPTS}
 Note that we had to use some shell slop to export the toolchain environment variables only for the `configure` script.  This is because stale toolchain environment variables and wreak havoc on the rest of the build.
 
 If successful so far, you now have a fully bootstrapped host toolchain!
+
+### Chapter 3.3 - Building the bootloader's toolchain
+
+TODO
