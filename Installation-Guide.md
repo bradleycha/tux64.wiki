@@ -355,4 +355,28 @@ Next, we use these C compiler binaries to build `newlib`.
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+   ../../sources/newlib-*/configure \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_N64_BOOTLOADER} \
+      --prefix=${TUX64_BUILD_ROOT}/tools \
+      CFLAGS="${TUX64_CFLAGS_HOST}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_BOOTLOADER} -fpermissive" \
+      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_BOOTLOADER} -fpermissive" \
+      ASFLAGS_FOR_TARGET="${TUX64_ASFLAGS_N64_BOOTLOADER}" \
+      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
+      --enable-lto \
+      --disable-bootstrap \
+      --disable-libssp \
+      --disable-werror
+)
+
+make -j${TUX64_MAKEOPTS}
+make install -j${TUX64_MAKEOPTS}
 ```
