@@ -293,7 +293,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --enable-lto \
-   --with-cpu=mips64vr4300
+   --with-cpu=mips64vr4300 \
 )
 
 make -j${TUX64_MAKEOPTS}
