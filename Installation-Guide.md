@@ -255,8 +255,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
-      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
-   && \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/binutils-*/configure \
       --prefix=${TUX64_BUILD_ROOT}/tools \
       --program-prefix=${TUX64_TARGET_HOST}- \
