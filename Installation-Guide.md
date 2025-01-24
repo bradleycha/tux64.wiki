@@ -327,6 +327,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
       --enable-host-pie \
       --enable-lto \
+      --disable-bootstrap \
+      --enable-languages=c,c++ \
       --with-arch=vr4300 \
       --with-tune=vr4300 \
       --with-abi=64 \
