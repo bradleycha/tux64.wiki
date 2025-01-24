@@ -129,7 +129,7 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 
 In order to build code for the Nintendo 64, we need to create a toolchain which can build such code.  In fact, we need multiple toolchains, as we are building both binaries to run under Linux and flat code to run without an operating system.  We also want to use the 3-stage bootstrapping process to get a self-compiled compiler to ensure consistent code generation.
 
-### Chapter 3.1 - Installing the build scripts
+### Chapter 3.1 - Installing the Build Scripts
 
 A couple of helper scripts are provided to make build commands less redundant.  To do this, execute the following command:
 
@@ -183,7 +183,7 @@ If the shell this command was run in is ever closed, this script will need to be
 
 From this point forward, [TUX64 BUILD ROOT] will be referenced as `${TUX64_BUILD_ROOT}`.
 
-### Chapter 3.2 - Bootstrapping the host toolchain
+### Chapter 3.2 - Bootstrapping the Host's Toolchain
 
 Before we can build a cross toolchain, we need to build a host toolchain.  This is so we can build a cross toolchain that was compiled by itself, which gives more consistent behavior, and have no worry about the quality of our system's toolchain.
 
@@ -277,7 +277,7 @@ Note that the `configure` step also sets environment variables for the toolchain
 
 If successful so far, you now have a fully bootstrapped host toolchain!
 
-### Chapter 3.3 - Building the bootloader's toolchain
+### Chapter 3.3 - Building the Bootloader's Toolchain
 
 First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  Note that we use our bootstrapped host toolchain to build the cross-toolchain, however we are still building code to run on the host right now, so we use the host's compiler flags.
 
