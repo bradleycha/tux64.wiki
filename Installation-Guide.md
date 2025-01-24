@@ -381,3 +381,11 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
 make -j${TUX64_MAKEOPTS}
 make install -j${TUX64_MAKEOPTS}
 ```
+
+Now we can resume building the rest of `gcc` for the bootloader.
+
+```
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
+make all -j${TUX64_MAKEOPTS}
+make install-strip -j${TUX64_MAKEOPTS}
+```
