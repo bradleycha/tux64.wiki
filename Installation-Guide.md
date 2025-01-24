@@ -358,7 +358,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
-      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_BOOTLOADER}
    ../../sources/newlib-*/configure \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_BOOTLOADER} \
