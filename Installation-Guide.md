@@ -337,4 +337,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --without-shared \
       --disable-libssp
 )
+
+make all-gcc -j${TUX64_MAKEOPTS}
+make install-strip-gcc -j${TUX64_MAKEOPTS}
 ```
