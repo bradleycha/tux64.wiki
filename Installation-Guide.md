@@ -306,7 +306,16 @@ make install-strip -j${TUX64_MAKEOPTS}
 
 Next, we will build `gcc`.  This part is tricky, because we need `libc` in order to build `gcc`, however we need `gcc` to build `libc`.  This circular dependency can be solved by first building the `gcc` C compiler binary, and then using that to compile `libc`, then finally using both to build the rest of `gcc`.
 
-Note that we are building a multilib toolchain, which means it supports building both 32-bit and 64-bit code.  This will be used later when we decide whether we want to install a 32-bit or 64-bit version of Tux64.
+First we must create directories for our target includes.  I'm not sure why this has to be done, but it has to be done.
+
+```
+mkdir ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/usr
+mkdir ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/include
+cd ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/usr
+ln -s ../include ./include
+```
+
+Next, we will build the C compiler binaries.  Note that we are building a multilib toolchain, which means it supports building both 32-bit and 64-bit code.  This will be used later when we decide whether we want to install a 32-bit or 64-bit version of Tux64.
 
 Also note that we disable building shared libraries.  Since we are building flat code to run without an operating system (_techincally_ our operating system is libdragon, but the point remains the same), there is no dynamic linker.  We are also only building a single application 
 
