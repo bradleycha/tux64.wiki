@@ -274,4 +274,28 @@ If successful so far, you now have a fully bootstrapped host toolchain!
 
 ### Chapter 3.3 - Building the bootloader's toolchain
 
-TODO
+First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  Note that we use our bootstrapped host toolchain to build the cross-toolchain, however we are still building code to run on the host right now, so we use the host's compiler flags.
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}
+
+( \
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
+   && \
+   ../../sources/binutils-*/configure \
+   --host=${TUX64_TARGET_HOST} \
+   --target=${TUX64_TARGET_N64_BOOTLOADER} \
+   --prefix=${TUX64_BUILD_ROOT}/tools \
+   --program-prefix=${TUX64_TARGET_N64_BOOTLOADER} \
+   CFLAGS="${TUX64_CFLAGS_HOST}" \
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+   LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   --enable-lto \
+   --with-cpu=mips64vr4300
+)
+
+make -j${TUX64_MAKEOPTS}
+make install-strip -j${TUX64_MAKEOPTS}
+```
