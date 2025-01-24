@@ -142,7 +142,7 @@ This will copy the helper scripts to a more convenient location, and also allow 
 | Name | Description | Default Value |
 |------|-------------|---------------|
 | TUX64_BUILD_ROOT | The absolute path to [TUX64 BUILD ROOT]. | |
-| TUX64_MAKEOPTS | The number of parallel make jobs to run. | ${nproc} |
+| TUX64_MAKEOPTS | The number of parallel make jobs to run. | $(nproc) |
 | TUX64_TARGET_HOST | The target system for the host. | |
 | TUX64_TARGET_N64_BOOTLOADER | The target system for the Nintendo 64's bootloader. | mips64-elf |
 | TUX64_TARGET_N64_LINUX | The target system for the Tux64 installation. | mips64-linux-musl |
