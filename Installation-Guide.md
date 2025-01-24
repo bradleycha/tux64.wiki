@@ -290,7 +290,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_BOOTLOADER} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
-      --program-prefix=${TUX64_TARGET_N64_BOOTLOADER} \
+      --program-prefix=${TUX64_TARGET_N64_BOOTLOADER}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
