@@ -251,24 +251,21 @@ Once `gcc` finally finishes building and installing, we will have a bootstrapped
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 
-( \
-   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
-   && \
-   ../../sources/binutils-*/configure \
+. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+../../sources/binutils-*/configure \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
-   --enable-lto \
-)
+   --enable-lto
 
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
 
-Note that we had to use some shell slop to export the toolchain environment variables only for the `configure` script.  This is because stale toolchain environment variables and wreak havoc on the rest of the build.
+Note that the `usetoolchain.sh` script will we `$CC` globally.  Be careful!  This may mess up builds if not paid attention!
 
 If successful so far, you now have a fully bootstrapped host toolchain!
 
@@ -280,10 +277,8 @@ First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  N
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 
-( \
-   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
-   && \
-   ../../sources/binutils-*/configure \
+. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+../../sources/binutils-*/configure \
    --host=${TUX64_TARGET_HOST} \
    --target=${TUX64_TARGET_N64_BOOTLOADER} \
    --prefix=${TUX64_BUILD_ROOT}/tools \
@@ -293,11 +288,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --enable-lto \
-   --with-cpu=mips64vr4300 \
-)
+   --with-cpu=mips64vr4300
 
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
-
-TODO: `configure` above isn't using the `$CC` exported by `usetoolchain.sh`...why?
