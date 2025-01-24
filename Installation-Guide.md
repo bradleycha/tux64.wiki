@@ -254,7 +254,8 @@ Once `gcc` finally finishes building and installing, we will have a bootstrapped
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 
-. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+   ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
 ../../sources/binutils-*/configure \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
@@ -264,12 +265,13 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --enable-host-pie \
    --enable-lto
+. ${TUX64_BUILD_ROOT}/scripts/cleartoolchain.sh
 
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
 
-Note that the `usetoolchain.sh` script will we `$CC` globally.  Be careful!  This may mess up builds if not paid attention!
+Note that the `usetoolchain.sh` script will we `$CC` globally.  Be careful!  This may mess up builds if not paid attention!  This is why use execute the `cleartoolchain.sh` script after running `configure`.
 
 If successful so far, you now have a fully bootstrapped host toolchain!
 
@@ -281,7 +283,8 @@ First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  N
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 
-. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+. ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+   ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
 ../../sources/binutils-*/configure \
    --host=${TUX64_TARGET_HOST} \
    --target=${TUX64_TARGET_N64_BOOTLOADER} \
@@ -294,6 +297,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
    --enable-host-pie \
    --enable-lto \
    --with-cpu=mips64vr4300
+. ${TUX64_BUILD_ROOT}/scripts/cleartoolchain.sh
 
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
