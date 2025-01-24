@@ -271,7 +271,7 @@ make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
 
-Note that the `configure` step also sets environment variables for the toolchain using `usetoolchain.sh`.  Also note that this has to be wrapped using shell slop to prevent the environment variables from leaking to other builds, which can cause major problems.
+Note that the `configure` step also sets environment variables for the toolchain using `usetoolchain.sh`.  Also note that this has to be wrapped using shell slop to prevent the environment variables from leaking to other builds, which could cause major problems.
 
 If successful so far, you now have a fully bootstrapped host toolchain!
 
