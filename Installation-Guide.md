@@ -305,3 +305,34 @@ make install-strip -j${TUX64_MAKEOPTS}
 ```
 
 Next, we will build `gcc`.  This part is tricky, because we need `libc` in order to build `gcc`, however we need `gcc` to build `libc`.  This circular dependency can be solved by first building the `gcc` C compiler binary, and then using that to compile `libc`, then finally using both to build the rest of `gcc`.
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+   ../../sources/gcc-*/configure \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_N64_BOOTLOADER} \
+      --prefix=${TUX64_BUILD_ROOT}/tools \
+      CFLAGS="${TUX64_CFLAGS_HOST}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_BOOTLOADER}" \
+      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_BOOTLOADER}" \
+      ASFLAGS_FOR_TARGET="${TUX64_ASFLAGS_N64_BOOTLOADER}" \
+      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
+      --enable-host-pie \
+      --enable-lto \
+      --with-arch=vr4300 \
+      --with-tune=vr4300 \
+      --with-abi=64 \
+      --enable-multilib \
+      --without-headers \
+      --without-shared \
+      --disable-libssp
+)
+```
