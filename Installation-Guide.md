@@ -303,3 +303,5 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
+
+Next, we will build `gcc`.  This part is tricky, because we need `libc` in order to build `gcc`, however we need `gcc` to build `libc`.  This circular dependency can be solved by first building the `gcc` C compiler binary, and then using that to compile `libc`, then finally using both to build the rest of `gcc`.
