@@ -199,7 +199,9 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
-   LDFLAGS="${TUX64_LDFLAGS_HOST}"
+   LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   --enable-host-pie \
+   --enable-lto
 ```
 
 This will create our build directory and configure `binutils`.
@@ -237,6 +239,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   --enable-host-pie \
    --enable-lto \
    --enable-bootstrap \
    --enable-languages=c,c++
@@ -259,6 +262,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   --enable-host-pie \
    --enable-lto
 
 make -j${TUX64_MAKEOPTS}
@@ -287,6 +291,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   --enable-host-pie \
    --enable-lto \
    --with-cpu=mips64vr4300
 
