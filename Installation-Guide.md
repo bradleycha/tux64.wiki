@@ -168,7 +168,7 @@ A couple of these warrant additional explanation.
 
 TUX64_BUILD_ROOT is the absolute path to the build root for Tux64, and must be set manually.  This is required due to issues with relative directories messing up certain `configure` scripts.
 
-TUX64_MAKEOPTS is the number of parallel jobs to run when building software.  This can be thought of as the number of threads to compile software on.  The default is to use `${nproc}`, which means it will build on all available CPU cores.  This drastically decreases the build time, but also uses significantly more memory and also prevents using other software while building.  If you are having issues running out of memory or want to use other software while building, try manually setting this value to a lower number.
+TUX64_MAKEOPTS is the number of parallel jobs to run when building software.  This can be thought of as the number of threads to compile software on.  The default is to use `$(nproc)`, which means it will build on all available CPU cores.  This drastically decreases the build time, but also uses significantly more memory and also prevents using other software while building.  If you are having issues running out of memory or want to use other software while building, try manually setting this value to a lower number.
 
 TUX64_TARGET_HOST is the target for the host machine.  This needs to be set manually as there's no easy way to detect this automatically in a simple shell script.  This follows the format `[arch][sub]-[vendor]-[sys]-[env]`.  For example, Linux running glibc on a 64-bit Intel or AMD processor would have the target triple
 `x86_64-pc-linux-gnu`.  For more information, refer to [this website](https://clang.llvm.org/docs/CrossCompilation.html).
