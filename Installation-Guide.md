@@ -253,7 +253,7 @@ Once `gcc` finally finishes building and installing, we will have a bootstrapped
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 
-( \
+(
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
    && \
@@ -265,7 +265,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --enable-host-pie \
-      --enable-lto \
+      --enable-lto
 )
 
 make -j${TUX64_MAKEOPTS}
@@ -284,10 +284,9 @@ First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  N
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 
-( \
+(
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
-      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST} \
-   && \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/binutils-*/configure \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_BOOTLOADER} \
@@ -299,7 +298,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --enable-host-pie \
       --enable-lto \
-      --with-cpu=mips64vr4300 \
+      --with-cpu=mips64vr4300
 )
 
 make -j${TUX64_MAKEOPTS}
