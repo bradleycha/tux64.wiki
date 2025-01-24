@@ -299,3 +299,5 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
+
+TODO: `configure` above isn't using the `$CC` exported by `usetoolchain.sh`...why?
