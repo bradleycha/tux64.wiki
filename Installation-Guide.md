@@ -305,16 +305,7 @@ make -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
 
-Next, we will build `gcc`.  This part is tricky, because we need `libc` in order to build `gcc`, however we need `gcc` to build `libc`.  This circular dependency can be solved by first building the `gcc` C compiler binary, and then using that to compile `libc`, then finally using both to build the rest of `gcc`.
-
-First we must create directories for our target includes.  I'm not sure why this has to be done, but it has to be done.
-
-```
-mkdir ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/usr
-mkdir ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/include
-cd ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/usr
-ln -s ../include ./include
-```
+Next, we will build `gcc`.  This part is tricky, because we need `newlib` in order to build `gcc`, however we need `gcc` to build `newlib`.  This circular dependency can be solved by first building the `gcc` C compiler binary, and then using that to compile `newlib`, then finally using both to build the rest of `gcc`.
 
 Next, we will build the C compiler binaries.  Note that we are building a multilib toolchain, which means it supports building both 32-bit and 64-bit code.  This will be used later when we decide whether we want to install a 32-bit or 64-bit version of Tux64.
 
@@ -331,8 +322,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_BOOTLOADER} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
-      --with-sysroot=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER} \
-      --with-build-sysroot=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER} \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
@@ -351,23 +340,19 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --enable-multilib \
       --without-headers \
       --without-shared \
-      --disable-libssp
+      --disable-libssp \
+      --with-newlib
 )
 
 make all-gcc -j${TUX64_MAKEOPTS}
 make install-strip-gcc -j${TUX64_MAKEOPTS}
+make all-target-libgcc -j${TUX64_MAKEOPTS}
+make install-target-libgcc -j${TUX64_MAKEOPTS}
 ```
 
-Next, we need to install `libc` headers for the bootloader toolchain.  These are required to build `libgcc`, which we need to build the rest of `gcc`.
-
-TODO: choose a libc to install headers from.
-
-Finally, we can build the rest of the bootloader's `gcc`.
+Next, we use these C compiler binaries to build `newlib`.
 
 ```
-cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
-make all -j${TUX64_MAKEOPTS}
-make install-strip -j${TUX64_MAKEOPTS}
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
 ```
-
-TODO: Choose a `libc` to use (`musl`, `diet-libc`, `newlib`).  `diet-libc` produces the smallest code size and provides signatures, but the build system is horrendous and it doesn't have a stable release.  `newlib` doesn't provide signatures, but it does work.  `musl` is the best in terms of build system and functionality, but it unnecessarily provides full-POSIX compliance.  Also need to choose a `libc` which works with `libdragon`.  `newlib` is the official `libc` for `libdragon`, but `diet-libc` may work and provide smaller code.
