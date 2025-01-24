@@ -347,3 +347,5 @@ make install-strip-gcc -j${TUX64_MAKEOPTS}
 make all-target-libgcc -j${TUX64_MAKEOPTS}
 make install-target-libgcc -j${TUX64_MAKEOPTS}
 ```
+
+TODO: Choose a `libc` to use (`musl`, `diet-libc`, `newlib`).  `diet-libc` produces the smallest code size and provides signatures, but the build system is horrendous and it doesn't have a stable release.  `newlib` doesn't provide signatures, but it does work.  `musl` is the best in terms of build system and functionality, but it unnecessarily provides full-POSIX compliance.
