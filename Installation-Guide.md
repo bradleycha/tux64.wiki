@@ -234,7 +234,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
 
 ../../sources/gcc-*/configure \
    --prefix=${TUX64_BUILD_ROOT}/tools \
-   --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
