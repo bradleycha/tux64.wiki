@@ -125,7 +125,7 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | [libdragon](https://libdragon.dev/) | trunk-e037067 | Use `git` to clone the specified commit from the 'trunk' branch. |
 | [tux64](https://github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch. |
 
-## Chapter 3 - Bootstrapping the Toolchains
+## Chapter 3 - Building the Toolchains
 
 In order to build code for the Nintendo 64, we need to create a toolchain which can build such code.  In fact, we need multiple toolchains, as we are building both binaries to run under Linux and flat code to run without an operating system.  We also want to use the 3-stage bootstrapping process to get a self-compiled compiler to ensure consistent code generation.
 
@@ -183,7 +183,7 @@ If the shell this command was run in is ever closed, this script will need to be
 
 From this point forward, [TUX64 BUILD ROOT] will be referenced as `${TUX64_BUILD_ROOT}`.
 
-### Chapter 3.2 - Bootstrapping the Host's Toolchain
+### Chapter 3.2 - Building the Host's Toolchain
 
 Before we can build a cross toolchain, we need to build a host toolchain.  This is so we can build a cross toolchain that was compiled by itself, which gives more consistent behavior, and have no worry about the quality of our system's toolchain.
 
