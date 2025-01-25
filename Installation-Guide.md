@@ -400,6 +400,18 @@ Before building, we have to make a couple of modifications to the `Makefile`, as
 @@ ${TUX64_BUILD_ROOT}/sources/libdragon-*/Makefile:5
 --BUILD_DIR = build
 ++BUILD_DIR ?= build
+
+@@ ${TUX64_BUILD_ROOT}/sources/libdragon-*/Makefile:21
+--libdragon: CFLAGS+=$(N64_CFLAGS) $(LIBDRAGON_CFLAGS)
+--libdragon: CXXFLAGS+=$(N64_CXXFLAGS) $(LIBDRAGON_CFLAGS)
+--libdragon: ASFLAGS+=$(N64_ASFLAGS) $(LIBDRAGON_CFLAGS)
+--libdragon: RSPASFLAGS+=$(N64_RSPASFLAGS) $(LIBDRAGON_CFLAGS)
+--libdragon: LDFLAGS+=$(N64_LDFLAGS) $(LIBDRAGON_CFLAGS)
+++libdragon: CFLAGS=$(N64_CFLAGS) $(LIBDRAGON_CFLAGS) $(CFLAGS)
+++libdragon: CXXFLAGS=$(N64_CXXFLAGS) $(LIBDRAGON_CFLAGS) $(CXXFLAGS)
+++libdragon: ASFLAGS=$(N64_ASFLAGS) $(LIBDRAGON_CFLAGS) $(ASFLAGS)
+++libdragon: RSPASFLAGS=$(N64_RSPASFLAGS) $(LIBDRAGON_CFLAGS) $(RSPASFLAGS)
+++libdragon: LDFLAGS=$(N64_LDFLAGS) $(LIBDRAGON_CFLAGS) $(LDFLAGS)
 ```
 
-This modification allows us to specify our own build directory.  I plan on opening a pull request to fix these issues, but for now we have to modify the code using the current version.
+These modifications allow us to specify our own build directory and override `libdragon`'s compiler flags.  I plan on opening a pull request to fix these issues, but for now we have to modify the code using the current version.
