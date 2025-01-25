@@ -309,7 +309,7 @@ Next, we will build `gcc`.  This part is tricky, because we need `newlib` in ord
 
 Note that we are building a multilib toolchain, which means it supports building both 32-bit and 64-bit code.  This will be used later when we decide whether we want to install a 32-bit or 64-bit version of Tux64.
 
-Also note that we disable building shared libraries.  Since we are building flat code to run without an operating system (_techincally_ our operating system is libdragon, but the point remains the same), there is no dynamic linker.  We are also only building a single application 
+Also note that we disable building shared libraries.  Since we are building flat code to run without an operating system (_techincally_ our operating system is `libdragon`, but the point remains the same), there is no dynamic linker.  We are also only building a single application 
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
@@ -389,3 +389,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
 make all -j${TUX64_MAKEOPTS}
 make install-strip -j${TUX64_MAKEOPTS}
 ```
+
+We now have a toolchain which can compile C and C++ source code into `.o` and `.elf` files.  However, we need one last component for our bootloader toolchain.  We need to be able to create Nintendo 64 ROM images, as well as have a library to handle basic hardware functions.  For these, we use `libdragon`.
+
+Fun fact:  Official games for the Nintendo 64 used something called `libultra` to accomplish basic hardware functions.  The problem is `libultra` is ancient by this point, and using it also gives Nintendo leverage to DMCA projects which uses it.  My personal opinions on this aside, this is why modern Nintendo 64 homebrew uses `libdragon` as a replacement for `libultra`, as it solves both of these problems.
