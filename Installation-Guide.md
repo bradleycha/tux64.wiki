@@ -350,7 +350,7 @@ make all-target-libgcc -j${TUX64_MAKEOPTS}
 make install-target-libgcc -j${TUX64_MAKEOPTS}
 ```
 
-Next, we use these C compiler binaries to build `newlib`.
+Next, we use these C compiler binaries to build `newlib`.  Note that we need to pass the flag `-fpermissive` for `CFLAGS` and `CXXFLAGS`, as well as use `--disable-werror`.  For unknown reasons, there is code in `newlib` which should not compile, but it's in a stable release...so this is the best we can do.
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-newlib
