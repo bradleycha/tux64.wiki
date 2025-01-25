@@ -439,3 +439,5 @@ make -C ${TUX64_BUILD_ROOT}/sources/libdragon-* -j${TUX64_MAKEOPTS} \
    N64_LDFLAGS_EXTRA="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
    install-mk libdragon tools install tools-install
 ```
+
+TODO: I hate this build system.  Why in the unholy name of non-standard fuck do we have to do these patches for such a simple fucking thing?  Also this shit fails to build because fuck you.  I give up for now.
