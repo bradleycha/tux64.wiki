@@ -393,3 +393,13 @@ make install-strip -j${TUX64_MAKEOPTS}
 We now have a toolchain which can compile C and C++ source code into `.o` and `.elf` files.  However, we need one last component for our bootloader toolchain.  We need to be able to create Nintendo 64 ROM images, as well as have a library to handle basic hardware functions.  For these, we use `libdragon`.
 
 Fun fact:  Official games for the Nintendo 64 used something called `libultra` to accomplish basic hardware functions.  The problem is `libultra` is ancient by this point, and using it also gives Nintendo leverage to DMCA projects which use it.  My personal opinions on this aside, this is why modern Nintendo 64 homebrew uses `libdragon` as a replacement for `libultra`, as it solves both of these problems.
+
+Before building, we have to make a couple of modifications to the `Makefile`, as the current version of `libdragon` has a flawed build system.
+
+```
+@@ ${TUX64_BUILD_ROOT}/sources/libdragon-*/Makefile:5
+--BUILD_DIR = build
+++BUILD_DIR ?= build
+```
+
+This modification allows us to specify our own build directory.  I plan on opening a pull request to fix these issues, but for now we have to modify the code using the current version.
