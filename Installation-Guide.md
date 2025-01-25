@@ -407,11 +407,28 @@ Before building, we have to make a couple of modifications to the `Makefile`, as
 --libdragon: ASFLAGS+=$(N64_ASFLAGS) $(LIBDRAGON_CFLAGS)
 --libdragon: RSPASFLAGS+=$(N64_RSPASFLAGS) $(LIBDRAGON_CFLAGS)
 --libdragon: LDFLAGS+=$(N64_LDFLAGS) $(LIBDRAGON_CFLAGS)
-++libdragon: CFLAGS=$(N64_CFLAGS) $(LIBDRAGON_CFLAGS) $(CFLAGS)
-++libdragon: CXXFLAGS=$(N64_CXXFLAGS) $(LIBDRAGON_CFLAGS) $(CXXFLAGS)
-++libdragon: ASFLAGS=$(N64_ASFLAGS) $(LIBDRAGON_CFLAGS) $(ASFLAGS)
-++libdragon: RSPASFLAGS=$(N64_RSPASFLAGS) $(LIBDRAGON_CFLAGS) $(RSPASFLAGS)
-++libdragon: LDFLAGS=$(N64_LDFLAGS) $(LIBDRAGON_CFLAGS) $(LDFLAGS)
+++libdragon: CFLAGS=$(N64_CFLAGS) $(LIBDRAGON_CFLAGS) $(N64_CFLAGS_EXTRA)
+++libdragon: CXXFLAGS=$(N64_CXXFLAGS) $(LIBDRAGON_CFLAGS) $(N64_CXXFLAGS_EXTRA)
+++libdragon: ASFLAGS=$(N64_ASFLAGS) $(LIBDRAGON_CFLAGS) $(N64_ASFLAGS_EXTRA)
+++libdragon: RSPASFLAGS=$(N64_RSPASFLAGS) $(LIBDRAGON_CFLAGS) $(N64_RSPASFLAGS_EXTRA)
+++libdragon: LDFLAGS=$(N64_LDFLAGS) $(LIBDRAGON_CFLAGS) $(N64_LDFLAGS_EXTRA)
+
+@@ ${TUX64_BUILD_ROOT}/sources/libdragon-*/tools/Makefile:5
+++ CFLAGS+=$(CFLAGS_EXTRA)
+++ CXXFLAGS+=$(CXXFLAGS_EXTRA)
+++ LDFLAGS+=$(LDFLAGS_EXTRA)
 ```
 
 These modifications allow us to specify our own build directory and override `libdragon`'s compiler flags.  I plan on opening a pull request to fix these issues, but for now we have to modify the code using the current version.
+
+After applying the above patches, we can build `libdragon`.
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/libdragon
+cd ${TUX64_BUILD_ROOT}/builds/libdragon
+
+make -C ${TUX64_BUILD_ROOT}/sources/libdragon-* -j${TUX64_MAKEOPTS} \
+   N64_INST=${TUX64_BUILD_ROOT}/tools \
+   BUILD_DIR=${TUX64_BUILD_ROOT}/builds/libdragon \
+   
+```
