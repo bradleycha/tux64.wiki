@@ -214,7 +214,7 @@ make -j${TUX64_MAKEOPTS}
 This will compile `binutils`, but not install it to our tools directory.  We can do that with the following:
 
 ```
-make install-strip -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install-strip
 ```
 
 This will strip the binaries and then install them.  We strip the binaries because there is almost no use for program symbols and unused sections for end-users, and they end up wasting disk space.
@@ -242,8 +242,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
    --enable-bootstrap \
    --enable-languages=c,c++
 
-make all -j${TUX64_MAKEOPTS}
-make install-strip -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} all
+make -j${TUX64_MAKEOPTS} install-strip
 ```
 
 Once `gcc` finally finishes building and installing, we will have a bootstrapped host toolchain.  Lastly, we need to recompile `binutils` using our fresh host toolchain:
@@ -267,7 +267,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
 )
 
 make -j${TUX64_MAKEOPTS}
-make install-strip -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install-strip
 ```
 
 Note that the `configure` step also sets environment variables for the toolchain using `usetoolchain.sh`.  Also note that this has to be wrapped using shell slop to prevent the environment variables from leaking to other builds, which could cause major problems.
@@ -300,7 +300,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
 )
 
 make -j${TUX64_MAKEOPTS}
-make install-strip -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install-strip
 ```
 
 Next, we will build `gcc`.  This part is tricky, because we need `musl` in order to build `gcc`.  `musl` is an implementation of `libc` optimized for size and embedded platforms, and is the `libc` implementation we will use for our bootloader's toolchain.  However, we need `gcc` to build `musl`.  This leads to a circular dependency which can be resolved by first building the `gcc` C compiler binaries, and then using that to compile `musl`, then finally using both to build the rest of `gcc`.
@@ -341,10 +341,10 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --disable-libssp
 )
 
-make all-gcc -j${TUX64_MAKEOPTS}
-make install-strip-gcc -j${TUX64_MAKEOPTS}
-make all-target-libgcc -j${TUX64_MAKEOPTS}
-make install-target-libgcc -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} all-gcc
+make -j${TUX64_MAKEOPTS} install-strip-gcc
+make -j${TUX64_MAKEOPTS} all-target-libgcc
+make -j${TUX64_MAKEOPTS} install-target-libgcc
 ```
 
 TODO: compiling `musl` then the rest of `gcc`.
