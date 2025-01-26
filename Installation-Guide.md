@@ -347,4 +347,4 @@ make -j${TUX64_MAKEOPTS} all-target-libgcc
 make -j${TUX64_MAKEOPTS} install-target-libgcc
 ```
 
-TODO: compiling `musl` then the rest of `gcc`.
+TODO: compiling `musl` then the rest of `gcc`.  Shouldn't even have to build `musl` since we're going full handmade for the bootloader.
