@@ -303,11 +303,9 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install-strip
 ```
 
-Next, we will build `gcc`.  This part is tricky, because we need `musl` in order to build `gcc`.  `musl` is an implementation of `libc` optimized for size and embedded platforms, and is the `libc` implementation we will use for our bootloader's toolchain.  However, we need `gcc` to build `musl`.  This leads to a circular dependency which can be resolved by first building the `gcc` C compiler binaries, and then using that to compile `musl`, then finally using both to build the rest of `gcc`.
+Next, we will build `gcc`.  We don't need to build the full toolchain since we will only be using it to build the bootloader, which only requires the compiler runtime for basic operations.
 
-Note that we are building a multilib toolchain, which means it supports building both 32-bit and 64-bit code.  This will be used later when we decide whether we want to install a 32-bit or 64-bit version of Tux64.
-
-Also note that we disable building shared libraries.  Since we are building flat code to run without an operating system, there is no dynamic linker.  We are also only building a single application which has no dependencies, so dynamic linking only complicates the build process for no added value.
+TODO: Do we need multilib?  we might be able to eliminate it depending on how the console boots
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
@@ -337,8 +335,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --with-abi=64 \
       --enable-multilib \
       --without-headers \
-      --without-shared \
-      --disable-libssp
+      --without-shared
 )
 
 make -j${TUX64_MAKEOPTS} all-gcc
@@ -347,4 +344,8 @@ make -j${TUX64_MAKEOPTS} all-target-libgcc
 make -j${TUX64_MAKEOPTS} install-target-libgcc
 ```
 
-TODO: compiling `musl` then the rest of `gcc`.  Shouldn't even have to build `musl` since we're going full handmade for the bootloader.
+We now have all the tools required to build the bootloader!
+
+### Chapter 3.4 - Building the Nintendo 64 Linux toolchain
+
+TODO
