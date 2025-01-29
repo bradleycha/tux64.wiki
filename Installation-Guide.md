@@ -335,7 +335,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
       --with-abi=64 \
       --enable-multilib \
       --without-headers \
-      --without-shared
+      --without-shared \
+      --disable-libssp
 )
 
 make -j${TUX64_MAKEOPTS} all-gcc
