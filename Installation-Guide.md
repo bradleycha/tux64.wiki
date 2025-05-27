@@ -119,10 +119,10 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | Package | Version | Notes |
 |---------|---------|-------|
 | [tux64](https://github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch. |
-| [binutils](https://www.gnu.org/software/binutils/) | 2.43.1 | |
-| [gcc](https://gcc.gnu.org/) | 14.2.0 | |
+| [binutils](https://www.gnu.org/software/binutils/) | 2.44 | |
+| [gcc](https://gcc.gnu.org/) | 15.1.0 | |
 | [musl](https://musl.libc.org/) | 1.2.5 | |
-| [linux](https://kernel.org/) | 5.10.233 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`). |
+| [linux](https://kernel.org/) | 6.12.30 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`). |
 
 ## Chapter 3 - Building the Toolchains
 
@@ -143,8 +143,8 @@ This will copy the helper scripts to a more convenient location, and also allow 
 | TUX64_BUILD_ROOT | The absolute path to [TUX64 BUILD ROOT]. | |
 | TUX64_MAKEOPTS | The number of parallel make jobs to run. | $(nproc) |
 | TUX64_TARGET_HOST | The target system for the host. | |
-| TUX64_TARGET_N64_BOOTLOADER | The target system for the Nintendo 64's bootloader. | mips64-elf |
-| TUX64_TARGET_N64_LINUX | The target system for the Tux64 installation. | mips64-linux-musl |
+| TUX64_TARGET_N64_KERNEL | The target system for the Nintendo 64's bootloader and kernel. | mips64-elf |
+| TUX64_TARGET_N64_USERSPACE | The target system for the Nintendo 64's userspace programs. | mips64-linux-musl |
 | TUX64_CFLAGS_HOST | Flags to pass to the host's C compiler. | -march=native -O2 |
 | TUX64_CXXFLAGS_HOST | Flags to pass to the host's C++ compiler. | ${TUX64_CFLAGS_HOST} |
 | TUX64_ASFLAGS_HOST | Flags to pass to the host's assembler. | |
@@ -153,14 +153,14 @@ This will copy the helper scripts to a more convenient location, and also allow 
 | TUX64_CXXFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C++ compilers. | ${TUX64_CFLAGS_N64_COMMON} |
 | TUX64_ASFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's assemblers. | -march=vr4300 -mtune=vr4300 |
 | TUX64_LDFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's linkers. | -flto -Wl,--gc-sections -s |
-| TUX64_CFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
-| TUX64_CXXFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
-| TUX64_ASFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
-| TUX64_LDFLAGS_N64_BOOTLOADER | Flags to pass to the Nintendo 64's bootloader linker. | ${TUX64_LDFLAGS_N64_COMMON} |
-| TUX64_CFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
-| TUX64_CXXFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
-| TUX64_ASFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
-| TUX64_LDFLAGS_N64_LINUX | Flags to pass to the Nintendo 64's Linux linker. | ${TUX64_LDFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_N64_KERNEL | Flags to pass to the Nintendo 64's bootloader and kernel C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_KERNEL | Flags to pass to the Nintendo 64's bootloader and kernel C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_ASFLAGS_N64_KERNEL | Flags to pass to the Nintendo 64's bootloader and kernel assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
+| TUX64_LDFLAGS_N64_KERNEL | Flags to pass to the Nintendo 64's bootloader and kernel linker. | ${TUX64_LDFLAGS_N64_COMMON} |
+| TUX64_CFLAGS_N64_USERSPACE | Flags to pass to the Nintendo 64's userspace C compiler. | ${TUX64_CFLAGS_N64_COMMON} |
+| TUX64_CXXFLAGS_N64_USERSPACE | Flags to pass to the Nintendo 64's userspace C++ compiler. | ${TUX64_CXXFLAGS_N64_COMMON} |
+| TUX64_ASFLAGS_N64_USERSPACE | Flags to pass to the Nintendo 64's userspace assembler. | ${TUX64_ASFLAGS_N64_COMMON} |
+| TUX64_LDFLAGS_N64_USERSPACE | Flags to pass to the Nintendo 64's userspace linker. | ${TUX64_LDFLAGS_N64_COMMON} |
 
 
 A couple of these warrant additional explanation.
@@ -274,22 +274,22 @@ Note that the `configure` step also sets environment variables for the toolchain
 
 If successful so far, you now have a fully bootstrapped host toolchain!
 
-### Chapter 3.3 - Building the Bootloader's Toolchain
+### Chapter 3.3 - Building the Bootloader's and Kernel's Toolchain
 
-First we need to build `binutils` for the Nintendo 64's bootloader toolchain.  Note that we use our bootstrapped host toolchain to build the cross-toolchain, however we are still building code to run on the host right now, so we use the host's compiler flags.
+First we need to build `binutils` for the Nintendo 64's bootloader and kernel toolchain.  Note that we use our bootstrapped host toolchain to build the cross-toolchain, however we are still building code to run on the host right now, so we use the host's compiler flags.
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
-cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-binutils
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-binutils
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/binutils-*/configure \
       --host=${TUX64_TARGET_HOST} \
-      --target=${TUX64_TARGET_N64_BOOTLOADER} \
+      --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
-      --program-prefix=${TUX64_TARGET_N64_BOOTLOADER}- \
+      --program-prefix=${TUX64_TARGET_N64_KERNEL}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
@@ -303,29 +303,29 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install-strip
 ```
 
-Next, we will build `gcc`.  We don't need to build the full toolchain since we will only be using it to build the bootloader, which only requires the compiler runtime for basic operations.
+Next, we will build `gcc`.  We don't need to build the full toolchain since we will only be using it to build the bootloader and kernel, which only requires the compiler runtime for basic operations.
 
 TODO: Do we need multilib?  we might be able to eliminate it depending on how the console boots
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
-cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gcc
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/gcc-*/configure \
       --host=${TUX64_TARGET_HOST} \
-      --target=${TUX64_TARGET_N64_BOOTLOADER} \
+      --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
-      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_BOOTLOADER}" \
-      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_BOOTLOADER}" \
-      ASFLAGS_FOR_TARGET="${TUX64_ASFLAGS_N64_BOOTLOADER}" \
-      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
+      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_KERNEL}" \
+      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_KERNEL}" \
+      ASFLAGS_FOR_TARGET="${TUX64_ASFLAGS_N64_KERNEL}" \
+      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_KERNEL}" \
       --enable-host-pie \
       --enable-lto \
       --disable-bootstrap \
@@ -347,6 +347,6 @@ make -j${TUX64_MAKEOPTS} install-target-libgcc
 
 We now have all the tools required to build the bootloader!
 
-### Chapter 3.4 - Building the Nintendo 64 Linux toolchain
+### Chapter 3.4 - Building the Nintendo 64 userspace toolchain
 
 TODO
