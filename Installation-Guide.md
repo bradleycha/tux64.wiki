@@ -362,7 +362,7 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}
-   ../../sources/txu64-*/boot/configure \
+   ../../sources/tux64-*/boot/configure \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
