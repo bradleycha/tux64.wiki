@@ -305,8 +305,6 @@ make -j${TUX64_MAKEOPTS} install-strip
 
 Next, we will build `gcc`.  We don't need to build the full toolchain since we will only be using it to build the bootloader and kernel, which only requires the compiler runtime for basic operations.
 
-TODO: Do we need multilib?  we might be able to eliminate it depending on how the console boots
-
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
@@ -332,8 +330,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
       --enable-languages=c,c++ \
       --with-arch=vr4300 \
       --with-tune=vr4300 \
-      --with-abi=64 \
-      --enable-multilib \
+      --with-abi=o64 \
+      --disable-multilib \
       --without-headers \
       --without-shared \
       --disable-libssp
