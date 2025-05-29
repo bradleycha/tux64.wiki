@@ -193,6 +193,7 @@ mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage1
 
 ../../sources/binutils-*/configure \
+   --disable-dependency-tracking \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
@@ -232,6 +233,7 @@ mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
 cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
 
 ../../sources/gcc-*/configure \
+   --disable-dependency-tracking \
    --prefix=${TUX64_BUILD_ROOT}/tools \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
@@ -256,6 +258,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-stage2
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/binutils-*/configure \
+      --disable-dependency-tracking \
       --prefix=${TUX64_BUILD_ROOT}/tools \
       --program-prefix=${TUX64_TARGET_HOST}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
@@ -286,6 +289,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-binutils
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/binutils-*/configure \
+      --disable-dependency-tracking \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
@@ -313,6 +317,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
    ../../sources/gcc-*/configure \
+      --disable-dependency-tracking \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
@@ -363,6 +368,7 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
       ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}
    ../../sources/tux64-*/boot/configure \
+      --disable-dependency-tracking \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
