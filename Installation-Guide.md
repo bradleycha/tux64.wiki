@@ -447,7 +447,8 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-mkrom
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
-      LDFLAGS="${TUX64_LDFLAGS_HOST}"
+      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+      --enable-platform-n64
 )
 
 make -j${TUX64_MAKEOPTS}
