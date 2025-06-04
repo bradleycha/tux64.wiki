@@ -406,7 +406,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Building the bootloader
+### Building tux64-boot
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/tux64-boot
