@@ -429,3 +429,27 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
 make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
+
+### Building tux64-mkrom
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/tux64-mkrom
+cd ${TUX64_BUILD_ROOT}/builds/tux64-mkrom
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+   ../../sources/tux64-*/mkrom/configure \
+      --disable-dependency-tracking \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_HOST} \
+      --prefix=${TUX64_BUILD_ROOT}/tools \
+      CFLAGS="${TUX64_CFLAGS_HOST}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST}"
+)
+
+make -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install-strip
+```
