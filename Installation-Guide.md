@@ -361,8 +361,8 @@ These are miscellaneous commands being used during development and haven't yet b
 ### Building tux64-lib (host)
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/tux64-lib
-cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-tux64-lib
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-tux64-lib
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
@@ -385,8 +385,8 @@ make -j${TUX64_MAKEOPTS} install
 ### Building tux64-lib (bootloader)
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/tux64-lib
-cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-tux64-lib
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-tux64-lib
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
