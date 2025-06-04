@@ -358,6 +358,54 @@ TODO
 
 These are miscellaneous commands being used during development and haven't yet been categorized.
 
+### Building tux64-lib (host)
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/tux64-lib
+cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+   ../../sources/tux64-*/lib/configure \
+      --disable-dependency-tracking \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_HOST} \
+      --prefix=${TUX64_BUILD_ROOT}/tools \
+      CFLAGS="${TUX64_CFLAGS_HOST}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST}"
+)
+
+make -j${TUX64_MAKEOPTS}
+make install
+```
+
+### Building tux64-lib (bootloader)
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/tux64-lib
+cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}
+   ../../sources/tux64-*/lib/configure \
+      --disable-dependency-tracking \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_N64_KERNEL} \
+      --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_KERNEL} \
+      CFLAGS="${TUX64_CFLAGS_N64_KERNEL}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_N64_KERNEL}" \
+      ASFLAGS="${TUX64_ASFLAGS_N64_KERNEL}" \
+      LDFLAGS="${TUX64_LDFLAGS_N64_KERNEL}"
+)
+
+make -j${TUX64_MAKEOPTS}
+make install
+```
+
 ### Building the bootloader
 
 ```
@@ -371,7 +419,7 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
       --disable-dependency-tracking \
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
-      --prefix=${TUX64_BUILD_ROOT}/tools \
+      --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_KERNEL} \
       CFLAGS="${TUX64_CFLAGS_N64_KERNEL}" \
       CXXFLAGS="${TUX64_CXXFLAGS_N64_KERNEL}" \
       ASFLAGS="${TUX64_ASFLAGS_N64_KERNEL}" \
@@ -379,4 +427,5 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
 )
 
 make -j${TUX64_MAKEOPTS}
+make install
 ```
