@@ -379,7 +379,7 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
 )
 
 make -j${TUX64_MAKEOPTS}
-make install
+make -j${TUX64_MAKEOPTS} install
 ```
 
 ### Building tux64-lib (bootloader)
@@ -403,7 +403,7 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-lib
 )
 
 make -j${TUX64_MAKEOPTS}
-make install
+make -j${TUX64_MAKEOPTS} install
 ```
 
 ### Building the bootloader
@@ -427,5 +427,5 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-boot
 )
 
 make -j${TUX64_MAKEOPTS}
-make install
+make -j${TUX64_MAKEOPTS} install
 ```
