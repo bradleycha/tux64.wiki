@@ -375,7 +375,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-tux64-lib
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
-      LDFLAGS="${TUX64_LDFLAGS_HOST}"
+      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+      --enable-platform-cpu-signed-integer-format-twos-complement
 )
 
 make -j${TUX64_MAKEOPTS}
@@ -400,6 +401,7 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-tux64-lib
       CXXFLAGS="${TUX64_CXXFLAGS_N64_KERNEL}" \
       ASFLAGS="${TUX64_ASFLAGS_N64_KERNEL}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_KERNEL}" \
+      --enable-platform-cpu-signed-integer-format-twos-complement \
       --enable-platform-n64
 )
 
