@@ -376,7 +376,9 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-tux64-lib
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
-      --enable-platform-cpu-signed-integer-format-twos-complement
+      --enable-platform-cpu-signed-integer-format-twos-complement \
+      --enable-log \
+      --enable-log-ansi
 )
 
 make -j${TUX64_MAKEOPTS}
