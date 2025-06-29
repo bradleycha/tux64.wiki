@@ -2,6 +2,19 @@
 
 Welcome to the Tux64 development guide!  This will help those looking to do their own work on Tux64, whether you're hacking on the kernel for fun or are looking to contribute.
 
+## Changes to ```buildconf.sh```
+
+It's recommended to make the following changes to ```buildconf.sh``` to aid in debugging:
+
+| Name | Value |
+|------|-------|
+| TUX64_CFLAGS_HOST | -pipe -march=native -O0 -g -fsanitize=undefined |
+| TUX64_LDFLAGS_HOST | -g |
+| TUX64_CFLAGS_N64_COMMON |  -pipe -march=vr4300 -mfix4300 -mabi=o64 -O0 -g |
+| TUX64_LDFLAGS_N64_COMMON | -g |
+
+You may either overwrite ```buildconf.sh```, or save the modified version to a new file, such as ```buildconf-dev.sh``` so you may use the development ```buildconf-dev.sh``` only for Tux64 code.  This may be desirable for compiling external software and libraries with optimized compiler flags, while still retaining enhanced debug support for internal code.
+
 ## Bootloader and kernel debugging in an emulator
 
 It's recommended to use Ares with the N64 core for development, as it's an accurate emulator with support for development features, such as viewing memory, monitoring various I/O components, and most importantly - remote debugging via GDB.  It's open-source and cross-platform, and there's no wonderful features like adding a donation pop-up which blocks using the emulator for 30 seconds.  We will show how to attach GDB and debug as early as the first instruction of the boot process, complete with full symbolic debugging.
