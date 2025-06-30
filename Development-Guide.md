@@ -15,6 +15,12 @@ It's recommended to make the following changes to ```buildconf.sh``` to aid in d
 
 You may either overwrite ```buildconf.sh```, or save the modified version to a new file, such as ```buildconf-dev.sh``` so you may use the development ```buildconf-dev.sh``` only for Tux64 code.  This may be desirable for compiling external software and libraries with optimized compiler flags, while still retaining enhanced debug support for internal code.
 
+## Enabling ```tux64-lib``` log origin
+
+```tux64-lib```'s logging functions include support to include the source file and line number each log message originates from.  This can be useful for development to quickly track down specific log messages without needing a debugger attached.
+
+To do this, simply reconfigure ```tux64-lib``` with ```---enable-log-origin```.
+
 ## Bootloader and kernel debugging in an emulator
 
 It's recommended to use Ares with the N64 core for development, as it's an accurate emulator with support for development features, such as viewing memory, monitoring various I/O components, and most importantly - remote debugging via GDB.  It's open-source and cross-platform, and there's no wonderful features like adding a donation pop-up which blocks using the emulator for 30 seconds.  We will show how to attach GDB and debug as early as the first instruction of the boot process, complete with full symbolic debugging.
