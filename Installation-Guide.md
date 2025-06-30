@@ -458,3 +458,40 @@ cd ${TUX64_BUILD_ROOT}/builds/tux64-mkrom
 make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install-strip
 ```
+
+### Using tux64-mkrom to create a ROM image
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/tux64-rom-image
+cd ${TUX64_BUILD_ROOT}/builds/tux64-rom-image
+```
+
+Create a file named ```${TUX64_BUILD_ROOT}/builds/tux64-rom-image/mkrom-config``` with the following contents:
+
+```
+# tux64-mkrom sample configuration
+
+--bootloader-stage0
+/share/tux64-boot/stage0.bin
+
+--bootloader-stage0-cic
+/share/tux64-boot/stage0.bin.cic
+
+--bootloader-stage1
+/share/tux64-boot/stage1.bin
+
+--bootloader-stage2
+/share/tux64-boot/stage2.bin
+
+--kernel
+/boot/vmlinuz
+
+--initramfs
+/boot/initramfs.cpio
+```
+
+Create a ROM image with the following:
+
+```
+${TUX64_BUILD_ROOT}/tools/bin/tux64-mkrom -c mkrom-config -o tux64.n64 -p ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_KERNEL}
+```
