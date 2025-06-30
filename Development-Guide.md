@@ -31,6 +31,15 @@ To do this, reconfigure ```tux64-lib``` with ```---enable-log-origin```.
 
 It's recommended to use Ares with the N64 core for development, as it's an accurate emulator with support for development features, such as viewing memory, monitoring various I/O components, and most importantly - remote debugging via GDB.  It's open-source and cross-platform, and there's no wonderful features like adding a donation pop-up which blocks using the emulator for 30 seconds.  We will show how to attach GDB and debug as early as the first instruction of the boot process, complete with full symbolic debugging.
 
+### Obtaining sources
+
+The process of obtaining sources is the same as the Installation Guide.
+
+| Package | Version | Notes |
+|---------|---------|-------|
+| [gdb](https://www.sourceware.org/gdb/) | 16.3 | |
+| [ares](https://ares-emu.net/) | v144 | |
+
 ### Building GDB
 
 I'm not going to go into much detail for this, as by now you should be familiar with compiling a cross-toolchain.  You need to build GDB with ```--host=${TUX64_TARGET_HOST}``` and ```--target=${TUX64_TARGET_N64_KERNEL}```.
