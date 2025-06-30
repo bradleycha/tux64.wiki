@@ -122,7 +122,7 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 | [binutils](https://www.gnu.org/software/binutils/) | 2.44 | |
 | [gcc](https://gcc.gnu.org/) | 15.1.0 | |
 | [musl](https://musl.libc.org/) | 1.2.5 | |
-| [linux](https://kernel.org/) | 6.12.30 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`). |
+| [linux](https://kernel.org/) | 6.12.35 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress linux-*.tar.xz && gpg --verify linux-*.tar.sign`). |
 
 ## Chapter 3 - Building the Toolchains
 
