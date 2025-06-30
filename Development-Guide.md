@@ -102,4 +102,11 @@ symbol-file ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_KERNEL}/share/tux64-boo
 
 Note that shell environment variable substitution doesn't work here, so these will need to be resolved manually.  You should now be able to set breakpoints, list functions, disassemble, and all the usual GDB fanciness.
 
+Alternatively, you can load the symbol file when launching GDB:
+
+```
+${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}-gdb \
+   -s ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_KERNEL}/share/tux64-boot/stageN.sym
+```
+
 To start the emulator, type ```continue```, or ```c``` for short in GDB, then untick Tools > Pause Emulation.
