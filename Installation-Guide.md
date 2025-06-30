@@ -235,10 +235,10 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-gcc
 ../../sources/gcc-*/configure \
    --disable-dependency-tracking \
    --prefix=${TUX64_BUILD_ROOT}/tools \
-   CFLAGS="${TUX64_CFLAGS_HOST}" \
-   CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+   CFLAGS="${TUX64_CFLAGS_HOST} -fno-lto" \
+   CXXFLAGS="${TUX64_CXXFLAGS_HOST} -fno-lto" \
    ASFLAGS="${TUX64_ASFLAGS_HOST}" \
-   LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+   LDFLAGS="${TUX64_LDFLAGS_HOST} -fno-lto" \
    --enable-host-pie \
    --enable-lto \
    --enable-bootstrap \
@@ -321,14 +321,14 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gcc
       --host=${TUX64_TARGET_HOST} \
       --target=${TUX64_TARGET_N64_KERNEL} \
       --prefix=${TUX64_BUILD_ROOT}/tools \
-      CFLAGS="${TUX64_CFLAGS_HOST}" \
-      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      CFLAGS="${TUX64_CFLAGS_HOST} -fno-lto" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST} -fno-lto" \
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
-      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
-      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_KERNEL}" \
-      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_KERNEL}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST} -fno-lto" \
+      CFLAGS_FOR_TARGET="${TUX64_CFLAGS_N64_KERNEL} -fno-lto" \
+      CXXFLAGS_FOR_TARGET="${TUX64_CXXFLAGS_N64_KERNEL} -fno-lto" \
       ASFLAGS_FOR_TARGET="${TUX64_ASFLAGS_N64_KERNEL}" \
-      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_KERNEL}" \
+      LDFLAGS_FOR_TARGET="${TUX64_LDFLAGS_N64_KERNEL} -fno-lto" \
       --enable-host-pie \
       --enable-lto \
       --disable-bootstrap \
