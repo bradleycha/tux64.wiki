@@ -15,11 +15,17 @@ It's recommended to make the following changes to ```buildconf.sh``` to aid in d
 
 You may either overwrite ```buildconf.sh```, or save the modified version to a new file, such as ```buildconf-dev.sh``` so you may use the development ```buildconf-dev.sh``` only for Tux64 code.  This may be desirable for compiling external software and libraries with optimized compiler flags, while still retaining enhanced debug support for internal code.
 
+## Enabling dependency tracking
+
+If you look closely, the ```configure``` commands from the Installation Guide include ```--disable-dependency-tracking```.  This is done to skip all dependency tracking for sources files in order to speed up compilation.  Dependency tracking is used to detect if a file's dependencies are modified, and if so, recompile that file.  For example, if a C header file is modified, all C source files which include that header will be recompiled.  For end-users, this functionality serves no purpose but to slow down compilation.  However, for developers, this is a must if you don't want to constantly run ```make clean``` before each recompile.
+
+To enable dependency tracking, simply replace all instances of ```---disable-dependency-tracking``` with ```--enable-dependency-tracking```, or omit both as the default is to enable dependency tracking.
+
 ## Enabling ```tux64-lib``` log origin
 
 ```tux64-lib```'s logging functions include support to include the source file and line number each log message originates from.  This can be useful for development to quickly track down specific log messages without needing a debugger attached.
 
-To do this, simply reconfigure ```tux64-lib``` with ```---enable-log-origin```.
+To do this, reconfigure ```tux64-lib``` with ```---enable-log-origin```.
 
 ## Bootloader and kernel debugging in an emulator
 
