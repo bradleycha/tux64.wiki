@@ -82,7 +82,13 @@ Before attempting to attach GDB, you should do the following:
 
 ### Attaching GDB
 
-Launch GDB with no arguments and type the following GDB command:
+Launch GDB with the following command:
+
+```
+${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}-gdb
+```
+
+Connect to Ares with the following GDB command:
 
 ```
 target remote localhost:(Ares GDB Server Port, default 9123)
