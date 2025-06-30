@@ -145,11 +145,11 @@ This will copy the helper scripts to a more convenient location, and also allow 
 | TUX64_TARGET_HOST | The target system for the host. | |
 | TUX64_TARGET_N64_KERNEL | The target system for the Nintendo 64's bootloader and kernel. | mips64-elf |
 | TUX64_TARGET_N64_USERSPACE | The target system for the Nintendo 64's userspace programs. | mips64-linux-musl |
-| TUX64_CFLAGS_HOST | Flags to pass to the host's C compiler. | -pipe -march=native -O2 |
+| TUX64_CFLAGS_HOST | Flags to pass to the host's C compiler. | -pipe -march=native -O2 -flto |
 | TUX64_CXXFLAGS_HOST | Flags to pass to the host's C++ compiler. | ${TUX64_CFLAGS_HOST} |
 | TUX64_ASFLAGS_HOST | Flags to pass to the host's assembler. | |
 | TUX64_LDFLAGS_HOST | Flags to pass to the host's linker. | -flto -Wl,--gc-sections -s |
-| TUX64_CFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C compilers. | -pipe -march=vr4300 -mfix4300 -mabi=o64 -Oz -fno-stack-protector -fomit-frame-pointer -ffunction-sections -fdata-sections |
+| TUX64_CFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C compilers. | -pipe -march=vr4300 -mfix4300 -mabi=o64 -Oz -flto -fno-stack-protector -fomit-frame-pointer -ffunction-sections -fdata-sections |
 | TUX64_CXXFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's C++ compilers. | ${TUX64_CFLAGS_N64_COMMON} |
 | TUX64_ASFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's assemblers. | -march=vr4300 -mtune=vr4300 |
 | TUX64_LDFLAGS_N64_COMMON | Shared flags to pass to the Nintendo 64's linkers. | -flto -Wl,--gc-sections -s |
