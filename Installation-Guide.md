@@ -118,7 +118,7 @@ Every package listed should be stored uncompressed inside of `sources/`, with th
 
 | Package | Version | Notes |
 |---------|---------|-------|
-| [tux64](https://github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch. |
+| [tux64](https://github.com/bradleycha/tux64/) | master | Currently no stable release.  Use `git` to clone the latest version of the 'master' branch.  If cloning directly from GitHub, you must run ```autoreconf -i```  for each sub-project which contains a GNU Autoconf script (```configure.ac```) |
 | [binutils](https://www.gnu.org/software/binutils/) | 2.44 | |
 | [gcc](https://gcc.gnu.org/) | 15.1.0 | |
 | [musl](https://musl.libc.org/) | 1.2.5 | |
