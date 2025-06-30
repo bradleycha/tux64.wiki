@@ -42,7 +42,30 @@ The process of obtaining sources is the same as the Installation Guide.
 
 ### Building GDB
 
-I'm not going to go into much detail for this, as by now you should be familiar with compiling a cross-toolchain.  You need to build GDB with ```--host=${TUX64_TARGET_HOST}``` and ```--target=${TUX64_TARGET_N64_KERNEL}```.
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gdb
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-gdb
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_HOST}
+   ../../sources/gdb-*/configure \
+      --disable-dependency-tracking \
+      --host=${TUX64_TARGET_HOST} \
+      --target=${TUX64_TARGET_N64_KERNEL} \
+      --prefix=${TUX64_BUILD_ROOT}/tools \
+      --program-prefix=${TUX64_TARGET_N64_KERNEL}- \
+      CFLAGS="${TUX64_CFLAGS_HOST}" \
+      CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
+      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
+      LDFLAGS="${TUX64_LDFLAGS_HOST}" \
+      --enable-host-pie \
+      --enable-lto
+)
+
+make -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install-strip
+```
 
 ### Building Ares
 
