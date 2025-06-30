@@ -110,3 +110,9 @@ ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_KERNEL}-gdb \
 ```
 
 To start the emulator, type ```continue```, or ```c``` for short in GDB, then untick Tools > Pause Emulation.
+
+## Recalculating the ```tux64-boot``` stage-0 CIC data
+
+If you are an end-user, you should not have to do this.  However, if you modify a single byte of the stage-0 binary, it will cause the checksum calculated by the PIF to be incorrect, thus the console won't boot.  You must recalculate the CIC data in order to modify the stage-0 bootloader.
+
+We will use [ipl3hasher-new](https://github.com/Polprzewodnikowy/ipl3hasher-new) to calculate the CIC data.  To calculate, create a ROM image using ```tux64-mkrom``` containing your modified stage-0 bootloader.  Launch ```ipl3hasher-new``` with the path to the ROM image as the only argument.  It will run until it finds data which creates a checksum collision.  The "Y" value is the first word in the CIC data, and the "X" value is the second word in the CIC data.  Copy and paste the output X and Y values into ```stage0.s```, recompile ```tux64-boot```, and rebuild the ROM image.  The ROM image should now pass the checksum test.
