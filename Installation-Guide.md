@@ -404,7 +404,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_KERNEL}-tux64-lib
       ASFLAGS="${TUX64_ASFLAGS_N64_KERNEL}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_KERNEL}" \
       --enable-platform-cpu-signed-integer-format-twos-complement \
-      --enable-platform-mips-n64
+      --enable-platform-mips-n64 \
+      --enable-platform-mips-vr4300
 )
 
 make -j${TUX64_MAKEOPTS}
