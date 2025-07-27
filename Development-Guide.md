@@ -27,6 +27,12 @@ To enable dependency tracking, simply replace all instances of ```---disable-dep
 
 To do this, reconfigure ```tux64-lib``` with ```---enable-log-origin```.
 
+## Enabling boot status codes
+
+`tux64-boot` can be optionally configured with `--enable-status`.  This will write status code information to a fixed memory address at the end of RSP DMEM, specifically 8 bytes to `0xa4000ff0`.  The bytes are ASCII characters which spell out `STAGEn:p`, where "n" is the bootloader stage and "p" is the location last reached within the relevant bootloader stage.
+
+These may be useful for extremely low-level debugging, such as debugging very early boot failures on real hardware before the remote debugger is available by probing the SysAD bus with a logic analyzer.  Otherwise, these serve no purpose and can be safely left disabled.
+
 ## Bootloader and kernel debugging in an emulator
 
 It's recommended to use Ares with the N64 core for development, as it's an accurate emulator with support for development features, such as viewing memory, monitoring various I/O components, and most importantly - remote debugging via GDB.  It's open-source and cross-platform, and there's no wonderful features like adding a donation pop-up which blocks using the emulator for 30 seconds.  We will show how to attach GDB and debug as early as the first instruction of the boot process, complete with full symbolic debugging.
@@ -79,12 +85,6 @@ Before attempting to attach GDB, you should do the following:
    * Enable GDB IPv4 support under Settings > Debug > Use IPv4
    * Set on-focus-loss behavior to "Block input" under Settings > Drivers > When focus is lost
    * Launch the GDB server on boot under Settings > Boot Options > Launch Debugger
-
-### Enabling boot status codes
-
-`tux64-boot` can be optionally configured with `--enable-status`.  This will write status code information to a fixed memory address at the end of RSP DMEM, specifically 8 bytes to `0xa4000ff0`.  The bytes are ASCII characters which spell out `STAGEn:p`, where "n" is the bootloader stage and "p" is the location last reached within the relevant bootloader stage.
-
-These may be useful for extremely low-level debugging, such as debugging very early boot failures on real hardware before the remote debugger is available by probing the SysAD bus with a logic analyzer.  Otherwise, these serve no purpose and can be safely left disabled.
 
 ### Attaching GDB
 
